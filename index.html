@@ -1,6 +1,10 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Isha Shaha Portfolio</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Isha Shaha · Computer Engineering Portfolio</title>
+<meta name="description" content="Portfolio of Isha Yogesh Shaha, final-year Computer Engineering student at PES Modern College of Engineering, Pune (SPPU), building Python backends, AI tools, and cybersecurity software.">
+<meta property="og:title" content="Isha Shaha · Computer Engineering Portfolio">
+<meta property="og:description" content="Software that is secure and smart — Python backends, Machine Learning, Cloud, and Cybersecurity projects with interactive live simulations.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0f1d'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='%23ff8f66'%3EIS%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: full-bleed 3D hero, then a calm single column with tilt cards and a spinning skill sphere. */
@@ -18,8 +22,11 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
 body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.6;margin:0;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -138,19 +145,86 @@ h2{font-size:clamp(1.9rem,4.4vw,3rem);margin-bottom:34px;max-width:20ch}
 .certs li{padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);font-size:.95rem}
 .certs small{display:block;color:var(--muted);font-family:var(--font-mono);font-size:.72rem;margin-top:2px}
 
+.edu-card{margin-top:22px;padding:24px 26px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,var(--bg-2),#0f1226);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.edu-card h3{font-size:1.25rem;margin:4px 0 6px}
+.edu-card p{margin:0;color:var(--muted);font-size:.96rem}
+.edu-meta{display:flex;gap:10px;flex-wrap:wrap}
+.edu-meta span{font-family:var(--font-mono);font-size:.75rem;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#0a0d1a;color:var(--fg)}
+
+.card[data-sim]{cursor:pointer;display:flex;flex-direction:column}
+.card .tags{margin-bottom:18px}
+.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line);transform:translateZ(26px)}
+.sim-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-family:var(--font-mono);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .2s}
+.sim-btn:hover,.card[data-sim]:hover .sim-btn{background:var(--accent);color:#1a0e08;transform:translateY(-1px)}
+.card-priv{font-family:var(--font-mono);font-size:.7rem;color:var(--muted)}
+
 .contact h2{max-width:16ch}
 .contact-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.contact code{font-family:var(--font-mono);font-size:.95rem;padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);user-select:all}
+.email-pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);overflow:hidden}
+.email-pill a{font-family:var(--font-mono);font-size:.92rem;padding:10px 14px;text-decoration:none;color:var(--fg)}
+.email-pill a:hover{color:var(--accent)}
+.copy-btn{border:0;border-left:1px solid var(--line);background:#1b2040;color:var(--cool);font-family:var(--font-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;padding:11px 14px;cursor:pointer;transition:background .2s,color .2s}
+.copy-btn:hover{background:var(--accent);color:#1a0e08}
 footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:.85rem;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
 
+/* project simulation modal */
+.sim-backdrop{position:fixed;inset:0;z-index:60;background:rgba(6,8,16,.82);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:18px}
+.sim-backdrop[hidden]{display:none}
+.sim-dialog{width:min(780px,100%);max-height:90vh;overflow:auto;background:linear-gradient(170deg,#151935,#0c0f1d);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 30px 90px rgba(0,0,0,.65);position:relative}
+.sim-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+.sim-top h3{font-size:1.55rem;margin-top:4px}
+.sim-close{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg-2);color:var(--fg);font-size:1.25rem;line-height:1;cursor:pointer;flex:none}
+.sim-close:hover{border-color:var(--accent);color:var(--accent)}
+.sim-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.sim-step{text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0d1022;color:var(--muted);cursor:pointer;font:inherit;transition:border-color .2s,background .2s}
+.sim-step small{display:block;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cool)}
+.sim-step b{display:block;font-size:.88rem;color:var(--fg);margin-top:2px}
+.sim-step.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,#0d1022)}
+.sim-step.active small{color:var(--accent)}
+.sim-stage{border:1px solid var(--line);border-radius:16px;background:#090c18;padding:18px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;overflow:hidden}
+.sim-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);font-family:var(--font-mono);font-size:.74rem;color:var(--muted)}
+.sim-dots{display:flex;gap:6px}.sim-dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block}.sim-dots i:first-child{background:#ff6b6b}.sim-dots i:nth-child(2){background:#ffc861}.sim-dots i:nth-child(3){background:#7fd8a4}
+.sim-canvas{display:grid;gap:12px;animation:simFade .35s ease}
+.sim-box{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#11152c;font-family:var(--font-mono);font-size:.83rem;line-height:1.55}
+.sim-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sim-pill{display:inline-block;padding:3px 9px;border-radius:999px;font-family:var(--font-mono);font-size:.72rem;background:#1b2040;color:var(--cool)}
+.sim-pill.ok{background:rgba(127,216,164,.14);color:var(--ok)}
+.sim-pill.warn{background:rgba(255,200,97,.14);color:var(--warn)}
+.sim-pill.bad{background:rgba(255,107,107,.14);color:var(--bad)}
+.sim-prog{height:8px;border-radius:99px;background:#181d3a;overflow:hidden;border:1px solid var(--line)}
+.sim-prog>i{display:block;height:100%;background:linear-gradient(90deg,var(--cool),var(--accent));border-radius:99px;animation:simFill .9s ease forwards}
+.sim-bars{display:grid;gap:8px}
+.sim-bitem{display:grid;grid-template-columns:130px 1fr 48px;gap:10px;align-items:center;font-family:var(--font-mono);font-size:.78rem}
+.sim-btrack{height:9px;border-radius:99px;background:#181d3a;overflow:hidden}
+.sim-btrack i{display:block;height:100%;background:var(--accent);border-radius:99px;animation:simFill .8s ease forwards}
+.sim-wave{display:flex;align-items:center;gap:4px;height:62px;padding:8px 12px;border-radius:12px;background:#11152c;border:1px solid var(--line);position:relative;overflow:hidden}
+.sim-wave span{flex:1;background:var(--cool);border-radius:3px;opacity:.75;animation:simWave 1.2s ease-in-out infinite alternate}
+.sim-wave span.anom{background:var(--bad);opacity:1}
+.sim-scan{position:absolute;top:0;bottom:0;width:3px;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:simScan 2s linear infinite}
+.sim-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+.sim-ctrls-l{display:flex;gap:8px;flex-wrap:wrap}
+.sim-ctrl{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg-2);color:var(--fg);font-family:var(--font-mono);font-size:.76rem;cursor:pointer}
+.sim-ctrl:hover{border-color:var(--accent);color:var(--accent)}
+.sim-note{font-size:.82rem;color:var(--muted)}
+
+@keyframes simFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes simFill{from{width:0}}
+@keyframes simWave{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+@keyframes simScan{from{left:0%}to{left:98%}}
+
 @media(max-width:760px){
-  .about,.skills{grid-template-columns:1fr}
+  .about,.skills,.sim-steps{grid-template-columns:1fr}
   .stat{border-right:0;border-bottom:1px solid var(--line)}
   section{padding-block:60px}
-  nav ul{gap:14px}
+  nav .wrap{flex-wrap:nowrap}
+  nav b{white-space:nowrap}
+  nav ul{gap:14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav ul::-webkit-scrollbar{display:none}
+  nav a{white-space:nowrap}
+  .sim-bitem{grid-template-columns:1fr;gap:4px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}}
-</style>
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn,.sim-canvas,.sim-prog>i,.sim-btrack i,.sim-wave span,.sim-scan{transition:none;animation:none}}
+</style></head><body>
 
 <nav><div class="wrap"><b>Isha Shaha</b>
 <ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#playground">Try it</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
@@ -196,53 +270,72 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
     <div class="stat"><b>2×</b><span>Grade O (Outstanding) from EduSkills</span></div>
     <div class="stat"><b>SIH 2025</b><span>Team Head, Smart India Hackathon</span></div>
   </div>
+  <div class="edu-card">
+    <div>
+      <span class="mono">Education</span>
+      <h3>B.E. in Computer Engineering</h3>
+      <p>Progressive Education Society's Modern College of Engineering, Pune · Savitribai Phule Pune University (SPPU)</p>
+    </div>
+    <div class="edu-meta">
+      <span>4th Year · Sem VII/VIII</span>
+      <span>Expected: June–July 2027</span>
+      <span>CGPA: 9.225 / 10</span>
+    </div>
+  </div>
 </div></section>
 
 <section id="projects"><div class="wrap">
-  <span class="mono">Selected work</span>
+  <span class="mono">Selected work · click any project for an interactive simulation</span>
   <h2>Things I've built.</h2>
   <div class="grid">
-    <article class="card wide"><div class="glow"></div>
+    <article class="card wide" data-sim="cloudpilot"><div class="glow"></div>
       <span class="status">In progress · June 2026 to now</span>
       <h3>CloudPilot AI</h3>
       <p>A web platform that reads an uploaded project or GitHub repository, scores how ready it is to deploy, and generates a deployment configuration with the Gemini API. React frontend, FastAPI backend, PostgreSQL, and GitHub Actions research for CI/CD.</p>
       <div class="tags"><span>React</span><span>Vite</span><span>FastAPI</span><span>PostgreSQL</span><span>Gemini API</span><span>GitHub Actions</span></div>
+      <div class="card-foot"><span class="card-priv">Private repo · Virtual simulation</span><button type="button" class="sim-btn" data-sim-open="cloudpilot">▶ Simulate workflow</button></div>
     </article>
-    <article class="card"><div class="glow"></div>
+    <article class="card" data-sim="secureshield"><div class="glow"></div>
       <span class="status">Security · ML</span>
       <h3>SecureShield</h3>
       <p>A data protection toolkit with login, a dashboard, text and image encryption, and a Scikit-learn model that rates password strength.</p>
       <div class="tags"><span>Python</span><span>Flask</span><span>SQLite</span><span>Scikit-learn</span></div>
+      <div class="card-foot"><span class="card-priv">Private repo · Virtual simulation</span><button type="button" class="sim-btn" data-sim-open="secureshield">▶ Simulate workflow</button></div>
     </article>
-    <article class="card"><div class="glow"></div>
+    <article class="card" data-sim="vibecampus"><div class="glow"></div>
       <span class="status">Full stack</span>
       <h3>VibeCampus</h3>
       <p>A student database management system with a MySQL schema, SQLAlchemy CRUD, authenticated REST endpoints, and SecureShield protecting sensitive fields.</p>
       <div class="tags"><span>Flask</span><span>MySQL</span><span>SQLAlchemy</span></div>
+      <div class="card-foot"><span class="card-priv">Private repo · Virtual simulation</span><button type="button" class="sim-btn" data-sim-open="vibecampus">▶ Simulate workflow</button></div>
     </article>
-    <article class="card"><div class="glow"></div>
+    <article class="card" data-sim="recommender"><div class="glow"></div>
       <span class="status">Recommendation</span>
       <h3>Movie Recommender</h3>
       <p>A content-based recommender that turns movie metadata into TF-IDF vectors and returns the closest titles by cosine similarity.</p>
       <div class="tags"><span>Pandas</span><span>TF-IDF</span><span>Cosine similarity</span></div>
+      <div class="card-foot"><span class="card-priv">Interactive demo</span><button type="button" class="sim-btn" data-sim-open="recommender">▶ Simulate workflow</button></div>
     </article>
-    <article class="card"><div class="glow"></div>
+    <article class="card" data-sim="edutrack"><div class="glow"></div>
       <span class="status">Smart India Hackathon 2025</span>
       <h3>EduTrack</h3>
       <p>A biometric attendance system that identifies students automatically and records attendance without manual roll calls. I led the team through problem selection and solution planning.</p>
       <div class="tags"><span>Biometrics</span><span>Attendance automation</span><span>Team lead</span></div>
+      <div class="card-foot"><span class="card-priv">Team lead · Virtual simulation</span><button type="button" class="sim-btn" data-sim-open="edutrack">▶ Simulate workflow</button></div>
     </article>
-    <article class="card"><div class="glow"></div>
+    <article class="card" data-sim="warmthchain"><div class="glow"></div>
       <span class="status">Prototype · Blockchain</span>
       <h3>WarmthChain</h3>
       <p>A clothes donation platform that records each donation on a blockchain, so donors can trace where their clothes went and charities stay accountable.</p>
       <div class="tags"><span>Blockchain</span><span>Node.js</span><span>JavaScript</span></div>
+      <div class="card-foot"><span class="card-priv">Prototype · Virtual simulation</span><button type="button" class="sim-btn" data-sim-open="warmthchain">▶ Simulate workflow</button></div>
     </article>
-    <article class="card"><div class="glow"></div>
+    <article class="card" data-sim="verisound"><div class="glow"></div>
       <span class="status">Concept · Forensics</span>
       <h3>VeriSound</h3>
       <p>A designed audio forensics workstation for spotting edits, splices, and other signs of tampering in recordings, aimed at investigators and journalists.</p>
       <div class="tags"><span>Signal processing</span><span>Python</span><span>Audio analysis</span></div>
+      <div class="card-foot"><span class="card-priv">Concept · Virtual simulation</span><button type="button" class="sim-btn" data-sim-open="verisound">▶ Simulate workflow</button></div>
     </article>
   </div>
 </div></section>
@@ -310,14 +403,16 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
     <li><a href="https://www.credly.com/badges/48485628-1f94-4e90-aa86-a472d23b077d" target="_blank" rel="noopener"><img src="data:image/png;base64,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" alt="AWS Academy Generative AI Foundations badge" width="92" height="92"><span>Generative AI Foundations</span><small>12 hours</small></a></li>
   </ul>
   <ul class="certs">
-    <li>Hedera Certified Developer Associate<small>Hedera · Jul 2026</small></li>
-    <li>Hedera Certified Foundation<small>Hedera · Jul 2026</small></li>
-    <li>ChatGPT for Cybersecurity<small>Oct 2026</small></li>
+    <li>Cybersecurity Job Simulation<small>Mastercard via Forage · Dec 2026 · Phishing simulation &amp; analysis</small></li>
+    <li>ChatGPT for Cybersecurity<small>Simplilearn SkillUP · Oct 2026 · ID 10972869</small></li>
+    <li>Hedera Certified Developer Associate (HCDA)<small>The Hashgraph Association · Jul 2026</small></li>
+    <li>Hedera Certified Foundation (HCF)<small>The Hashgraph Association · Jul 2026</small></li>
+    <li>CSS Training (95.00%)<small>EduPyramids, SINE, IIT Bombay · Apr 2026</small></li>
+    <li>Red Hat Linux<small>Spoken Tutorial IIT Bombay · SevenMentor · Apr 2026</small></li>
     <li>Fortinet Certified Associate in Cybersecurity<small>Fortinet · 2025</small></li>
     <li>Cybersecurity Analyst Job Simulation<small>Tata Consultancy Services via Forage · 2025</small></li>
     <li>Cybersecurity, Network Security and Cloud Security Fundamentals<small>Palo Alto Networks Academy · 2025</small></li>
     <li>AWS Cybersecurity for Small Businesses<small>Amazon Web Services · 2025</small></li>
-    <li>Red Hat Linux<small>2026</small></li>
     <li>CCNA and Linux Administration<small>SevenMentor Institute</small></li>
     <li>Certified Ethical Hacker<small>SevenMentor Institute · in progress</small></li>
   </ul>
@@ -327,13 +422,42 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
   <span class="mono">Contact</span>
   <h2>Let's build something.</h2>
   <div class="contact-row">
-    <code>ishashaha23@gmail.com</code>
+    <div class="email-pill">
+      <a href="mailto:ishashaha23@gmail.com">ishashaha23@gmail.com</a>
+      <button type="button" class="copy-btn" id="copyEmail" aria-label="Copy email address">Copy</button>
+    </div>
     <a class="btn" href="https://linkedin.com/in/isha-shaha-345a04303" target="_blank" rel="noopener">LinkedIn</a>
     <a class="btn" href="https://github.com/Isha-2325" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></section>
 </main>
-<footer><div class="wrap">Isha Yogesh Shaha · Pune, Maharashtra · Open to entry-level roles</div></footer>
+<footer><div class="wrap">Isha Yogesh Shaha · PES Modern College of Engineering, Pune (SPPU) · Graduating June–July 2027</div></footer>
+
+<div class="sim-backdrop" id="simModal" role="dialog" aria-modal="true" aria-labelledby="simTitle" hidden>
+  <div class="sim-dialog">
+    <div class="sim-top">
+      <div>
+        <span class="mono" id="simMeta">Interactive simulation</span>
+        <h3 id="simTitle">Project</h3>
+      </div>
+      <button type="button" class="sim-close" id="simClose" aria-label="Close simulation">×</button>
+    </div>
+    <div class="sim-steps" id="simSteps"></div>
+    <div class="sim-stage">
+      <div class="sim-bar"><div class="sim-dots"><i></i><i></i><i></i></div><span id="simStatus">Running simulation...</span></div>
+      <div class="sim-canvas" id="simCanvas"></div>
+    </div>
+    <div class="sim-controls">
+      <div class="sim-ctrls-l">
+        <button type="button" class="sim-ctrl" id="simPlay">Pause</button>
+        <button type="button" class="sim-ctrl" id="simPrev">← Prev</button>
+        <button type="button" class="sim-ctrl" id="simNext">Next →</button>
+        <button type="button" class="sim-ctrl" id="simReplay">Replay</button>
+      </div>
+      <span class="sim-note" id="simNote">Simulated user workflow (source kept private)</span>
+    </div>
+  </div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -483,16 +607,21 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
     });
   }
   draw();
+  var sphereVisible = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(en){ sphereVisible = en[0].isIntersecting; }).observe(sphere);
+  }
   function spin(){
     requestAnimationFrame(spin);
-    if(!dragging && !reduce) rotate(ax, ay);
-    draw();
+    if(!sphereVisible) return;
+    if(!dragging && !reduce) { rotate(ax, ay); draw(); }
   }
   spin();
   sphere.addEventListener('pointerdown', function(e){ dragging=true; lx=e.clientX; ly=e.clientY; sphere.style.cursor='grabbing'; sphere.setPointerCapture(e.pointerId); });
   sphere.addEventListener('pointermove', function(e){
     if(!dragging) return;
     rotate((e.clientX-lx)*0.008, (e.clientY-ly)*0.008); lx=e.clientX; ly=e.clientY;
+    draw();
   });
   function end(){ dragging=false; sphere.style.cursor='grab'; }
   sphere.addEventListener('pointerup', end); sphere.addEventListener('pointercancel', end);
@@ -561,6 +690,172 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
   flip.addEventListener('click',function(){
     var on=flip.classList.toggle('on'); flip.setAttribute('aria-pressed',on);
   });
+
+  /* ---------- copy email ---------- */
+  var copyBtn = document.getElementById('copyEmail');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function(){
+      var email = 'ishashaha23@gmail.com';
+      function done(){
+        copyBtn.textContent = 'Copied!';
+        setTimeout(function(){ copyBtn.textContent = 'Copy'; }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(done, done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = email; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch(e) {}
+        document.body.removeChild(ta); done();
+      }
+    });
+  }
+
+  /* ---------- project virtual simulations ---------- */
+  var SIMS = {
+    cloudpilot: {
+      meta: 'CloudPilot AI · React + FastAPI + Gemini API',
+      title: 'CloudPilot AI — Deployment Readiness Simulation',
+      note: 'Simulated workflow · private repository protected',
+      steps: [
+        { label: 'Input repo', status: 'Scanning uploaded repository...', html: '<div class="sim-box"><div class="sim-row"><span>Repo: <b>student-fastapi-service</b></span><span class="sim-pill">GitHub URL / ZIP</span></div><p style="margin:8px 0 0;color:var(--muted)">Detected stack: Python 3.12 · FastAPI · PostgreSQL · requirements.txt</p></div><div class="sim-prog"><i style="width:42%"></i></div><div class="sim-box" style="color:var(--muted)">> Reading Dockerfile, .env.example, routes, health checks...</div>' },
+        { label: 'Readiness score', status: 'Evaluating deployment readiness...', html: '<div class="sim-box"><div class="sim-row"><span>Cloud Readiness Score</span><span class="sim-pill ok">92 / 100 · Ready</span></div><div class="sim-prog" style="margin-top:10px"><i style="width:92%"></i></div></div><div class="sim-box"><div class="sim-row"><span>✓ Health endpoint /healthz</span><span class="sim-pill ok">PASS</span></div><div class="sim-row" style="margin-top:6px"><span>✓ Non-root container user</span><span class="sim-pill ok">PASS</span></div><div class="sim-row" style="margin-top:6px"><span>! Missing .dockerignore</span><span class="sim-pill warn">AUTO-FIX</span></div></div>' },
+        { label: 'Gemini config', status: 'Generated CI/CD & container files', html: '<div class="sim-box"><div class="sim-row"><span>Generated with Gemini API</span><span class="sim-pill ok">Dockerfile + deploy.yml</span></div><pre style="margin:10px 0 0;white-space:pre-wrap;color:var(--cool)">FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nEXPOSE 8000\nCMD ["uvicorn","main:app","--host","0.0.0.0"]</pre></div>' }
+      ]
+    },
+    secureshield: {
+      meta: 'SecureShield · Flask + SQLite + Scikit-learn',
+      title: 'SecureShield — Encryption & ML Strength Demo',
+      note: 'Simulated workflow · private repository protected',
+      steps: [
+        { label: 'Auth & vault', status: 'Session verified · dashboard ready', html: '<div class="sim-box"><div class="sim-row"><span>User Session: <b>isha_admin</b></span><span class="sim-pill ok">Authenticated</span></div><p style="margin:8px 0 0;color:var(--muted)">Modules active: Text Cipher · Pixel Image Scrambler · ML Password Classifier</p></div><div class="sim-box">Plaintext input: <span style="color:var(--accent)">"Campus_API_Key_2026!"</span></div>' },
+        { label: 'Encrypt payload', status: 'Applying symmetric cipher + image masking...', html: '<div class="sim-box"><div class="sim-row"><span>Encrypted Output</span><span class="sim-pill ok">AES / Fernet Token</span></div><p style="margin:8px 0 0;word-break:break-all;color:var(--cool)">gAAAAABnW9xK4mP8vR2...9qZ7kL0tY3aE==</p></div><div class="sim-box"><div class="sim-row"><span>Image Encryption Mode</span><span class="sim-pill">4096×2160px Scrambled</span></div><div class="sim-prog" style="margin-top:8px"><i style="width:100%"></i></div></div>' },
+        { label: 'ML strength', status: 'Scikit-learn classifier prediction complete', html: '<div class="sim-box"><div class="sim-row"><span>Model: <b>RandomForestClassifier</b></span><span class="sim-pill ok">Strong · 94% confidence</span></div><div class="sim-bars" style="margin-top:12px"><div class="sim-bitem"><span>Char diversity</span><div class="sim-btrack"><i style="width:92%"></i></div><span>92%</span></div><div class="sim-bitem"><span>Length score</span><div class="sim-btrack"><i style="width:96%"></i></div><span>96%</span></div><div class="sim-bitem"><span>Pattern resistance</span><div class="sim-btrack"><i style="width:94%"></i></div><span>94%</span></div></div></div>' }
+      ]
+    },
+    vibecampus: {
+      meta: 'VibeCampus · Flask + MySQL + SQLAlchemy',
+      title: 'VibeCampus — Protected Student Records CRUD',
+      note: 'Simulated workflow · private repository protected',
+      steps: [
+        { label: 'REST auth', status: 'POST /api/auth/login → 200 OK', html: '<div class="sim-box"><div class="sim-row"><span>Endpoint: <b>POST /api/students</b></span><span class="sim-pill ok">Token Valid</span></div><p style="margin:8px 0 0;color:var(--muted)">Role: Registrar · MySQL Pool: Connected · SQLAlchemy ORM active</p></div><div class="sim-box">Querying student record: <b>PRN #2023CE041</b> (B.E. Computer Engg)</div>' },
+        { label: 'CRUD update', status: 'Updating academic record in MySQL...', html: '<div class="sim-box"><div class="sim-row"><span>Student: <b>Aarav Kulkarni</b></span><span class="sim-pill ok">Updated</span></div><div class="sim-row" style="margin-top:8px;color:var(--muted)"><span>Semester VI SGPA: 9.18</span><span>Attendance: 91%</span><span>Status: Active</span></div></div><div class="sim-prog"><i style="width:100%"></i></div>' },
+        { label: 'SecureShield mask', status: 'Sensitive fields encrypted at rest', html: '<div class="sim-box"><div class="sim-row"><span>MySQL Row Protection</span><span class="sim-pill ok">SecureShield Active</span></div><p style="margin:8px 0 0;color:var(--cool)">phone_enc: "enc$9f2a...c81d"<br>email_enc: "enc$4b10...e73a"<br>public_view: "aar***@mcoe.edu"</p></div>' }
+      ]
+    },
+    recommender: {
+      meta: 'Movie Recommender · Pandas + TF-IDF + Cosine Similarity',
+      title: 'Movie Recommender — Vector Similarity Walkthrough',
+      note: 'Interactive demo simulation',
+      steps: [
+        { label: 'Select movie', status: 'Tokenizing genres, cast & plot keywords...', html: '<div class="sim-box"><div class="sim-row"><span>Selected Title: <b>Inception (2010)</b></span><span class="sim-pill">Sci-Fi · Thriller</span></div><p style="margin:8px 0 0;color:var(--muted)">Metadata bag: "dream heist subconscious christopher nolan sci-fi mind-bending"</p></div><div class="sim-prog"><i style="width:55%"></i></div>' },
+        { label: 'TF-IDF matrix', status: 'Computing 4,800 × 5,000 cosine vectors...', html: '<div class="sim-box"><div class="sim-row"><span>TfidfVectorizer(max_features=5000)</span><span class="sim-pill ok">Vectorized</span></div><p style="margin:8px 0 0;color:var(--cool)">cos(θ) = (A · B) / (||A|| ||B||) → sorting top 5 neighbors</p></div><div class="sim-prog"><i style="width:100%"></i></div>' },
+        { label: 'Top matches', status: 'Ranked top recommendations returned', html: '<div class="sim-box"><div class="sim-bars"><div class="sim-bitem"><span>Interstellar</span><div class="sim-btrack"><i style="width:91%"></i></div><span>0.91</span></div><div class="sim-bitem"><span>Shutter Island</span><div class="sim-btrack"><i style="width:86%"></i></div><span>0.86</span></div><div class="sim-bitem"><span>The Prestige</span><div class="sim-btrack"><i style="width:83%"></i></div><span>0.83</span></div><div class="sim-bitem"><span>Memento</span><div class="sim-btrack"><i style="width:79%"></i></div><span>0.79</span></div></div></div>' }
+      ]
+    },
+    edutrack: {
+      meta: 'EduTrack · Smart India Hackathon 2025 (Team Lead)',
+      title: 'EduTrack — Automated Biometric Attendance Flow',
+      note: 'Simulated workflow · SIH 2025 solution',
+      steps: [
+        { label: 'Biometric scan', status: 'Capturing biometric template...', html: '<div class="sim-box"><div class="sim-row"><span>Sensor Status: <b>Classroom Node #04</b></span><span class="sim-pill ok">Live</span></div><p style="margin:8px 0 0;color:var(--muted)">Matching biometric signature against encrypted student embeddings...</p></div><div class="sim-prog"><i style="width:65%"></i></div>' },
+        { label: 'Auto verify', status: 'Identity confirmed without manual roll call', html: '<div class="sim-box"><div class="sim-row"><span>Match Found: <b>Roll #24 · Computer Engg</b></span><span class="sim-pill ok">99.2% Match</span></div><p style="margin:8px 0 0;color:var(--cool)">Timestamp: 10:02:14 IST · Duplicate punch blocked</p></div>' },
+        { label: 'Ledger sync', status: 'Attendance register updated in real time', html: '<div class="sim-box"><div class="sim-row"><span>CS-401 Operating Systems</span><span class="sim-pill ok">58 / 60 Present</span></div><div class="sim-prog" style="margin-top:10px"><i style="width:96%"></i></div><p style="margin:10px 0 0;color:var(--muted)">Zero proxy check-ins · Exported to CSV & faculty dashboard</p></div>' }
+      ]
+    },
+    warmthchain: {
+      meta: 'WarmthChain · Blockchain + Node.js + JavaScript',
+      title: 'WarmthChain — Traceable Donation Ledger',
+      note: 'Simulated prototype workflow',
+      steps: [
+        { label: 'Log donation', status: 'Donor submitting winter clothes parcel...', html: '<div class="sim-box"><div class="sim-row"><span>Parcel: <b>4 Winter Jackets (Pune)</b></span><span class="sim-pill">Donor #D-108</span></div><p style="margin:8px 0 0;color:var(--muted)">Destination NGO: Sahyadri Relief Hub · Creating immutable record...</p></div><div class="sim-prog"><i style="width:45%"></i></div>' },
+        { label: 'Chain commit', status: 'Writing transaction block via Node.js...', html: '<div class="sim-box"><div class="sim-row"><span>Block #1482</span><span class="sim-pill ok">Confirmed</span></div><p style="margin:8px 0 0;word-break:break-all;color:var(--cool)">txHash: 0x8f3a91c04e7b...d219<br>prevHash: 0x41ce88b209aa...70f2</p></div>' },
+        { label: 'Delivery trace', status: 'End-to-end accountability verified', html: '<div class="sim-box"><div class="sim-row"><span>1. Donated</span><span class="sim-pill ok">✓</span><span>2. Sorted</span><span class="sim-pill ok">✓</span><span>3. Delivered</span><span class="sim-pill ok">✓</span></div><p style="margin:10px 0 0;color:var(--muted)">Public audit proof available to both donor and charity partner.</p></div>' }
+      ]
+    },
+    verisound: {
+      meta: 'VeriSound · Python + Signal Processing + Forensics',
+      title: 'VeriSound — Audio Tamper Detection Walkthrough',
+      note: 'Simulated forensics workstation concept',
+      steps: [
+        { label: 'Load audio', status: 'Parsing WAV waveform & metadata...', html: '<div class="sim-box"><div class="sim-row"><span>File: <b>interview_clip_03.wav</b></span><span class="sim-pill">48 kHz · 24-bit</span></div><p style="margin:8px 0 0;color:var(--muted)">Computing STFT spectrogram and ambient noise floor baseline...</p></div><div class="sim-prog"><i style="width:50%"></i></div>' },
+        { label: 'Sweep spectrum', status: 'Scanning frames for splice discontinuities...', html: '<div class="sim-wave"><div class="sim-scan"></div><span style="height:35%"></span><span style="height:60%"></span><span style="height:48%"></span><span style="height:70%"></span><span style="height:40%"></span><span class="anom" style="height:95%"></span><span class="anom" style="height:90%"></span><span style="height:52%"></span><span style="height:64%"></span><span style="height:45%"></span><span style="height:58%"></span><span style="height:38%"></span></div><div class="sim-box" style="color:var(--muted)">Checking phase continuity & ENF hum across 00:00 – 00:32...</div>' },
+        { label: 'Tamper report', status: 'Anomaly flagged for investigator review', html: '<div class="sim-box"><div class="sim-row"><span>Flagged Segment: <b>00:14.2s – 00:14.9s</b></span><span class="sim-pill bad">Splice Detected</span></div><p style="margin:8px 0 0;color:var(--muted)">Spectral discontinuity (+14.6 dB) and noise-floor shift inconsistent with single continuous recording.</p></div>' }
+      ]
+    }
+  };
+
+  var modal = document.getElementById('simModal'), simTitle = document.getElementById('simTitle'),
+      simMeta = document.getElementById('simMeta'), simSteps = document.getElementById('simSteps'),
+      simCanvas = document.getElementById('simCanvas'), simStatus = document.getElementById('simStatus'),
+      simNote = document.getElementById('simNote'), simPlay = document.getElementById('simPlay'),
+      simPrev = document.getElementById('simPrev'), simNext = document.getElementById('simNext'),
+      simReplay = document.getElementById('simReplay'), simClose = document.getElementById('simClose');
+  var curSim = null, curIdx = 0, playing = true, simTimer = null, lastTrigger = null;
+
+  function stopTimer(){ if (simTimer) { clearInterval(simTimer); simTimer = null; } }
+  function startTimer(){
+    stopTimer();
+    if (!playing || reduce || !curSim) return;
+    simTimer = setInterval(function(){
+      curIdx = (curIdx + 1) % curSim.steps.length;
+      renderSim();
+    }, 3200);
+  }
+  function renderSim(){
+    if (!curSim) return;
+    var steps = curSim.steps, step = steps[curIdx];
+    simSteps.innerHTML = '';
+    steps.forEach(function(st, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sim-step' + (i === curIdx ? ' active' : '');
+      b.innerHTML = '<small>Step ' + (i + 1) + '</small><b>' + st.label + '</b>';
+      b.addEventListener('click', function(){ curIdx = i; renderSim(); startTimer(); });
+      simSteps.appendChild(b);
+    });
+    simStatus.textContent = step.status;
+    simCanvas.innerHTML = step.html;
+    simCanvas.style.animation = 'none';
+    void simCanvas.offsetWidth;
+    simCanvas.style.animation = '';
+    simPlay.textContent = playing ? 'Pause' : 'Play';
+  }
+  function openSim(id, trigger){
+    var data = SIMS[id];
+    if (!data || !modal) return;
+    lastTrigger = trigger || document.activeElement;
+    curSim = data; curIdx = 0; playing = !reduce;
+    simMeta.textContent = data.meta;
+    simTitle.textContent = data.title;
+    simNote.textContent = data.note;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    renderSim();
+    startTimer();
+    simClose.focus();
+  }
+  function closeSim(){
+    if (!modal || modal.hidden) return;
+    stopTimer();
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+  }
+
+  document.querySelectorAll('.card[data-sim]').forEach(function(card){
+    card.addEventListener('click', function(e){
+      var id = card.getAttribute('data-sim');
+      openSim(id, e.target.closest('button') || card);
+    });
+  });
+  if (simClose) simClose.addEventListener('click', closeSim);
+  if (modal) modal.addEventListener('click', function(e){ if (e.target === modal) closeSim(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && modal && !modal.hidden) closeSim(); });
+  if (simPlay) simPlay.addEventListener('click', function(){ playing = !playing; renderSim(); startTimer(); });
+  if (simPrev) simPrev.addEventListener('click', function(){ if (!curSim) return; curIdx = (curIdx - 1 + curSim.steps.length) % curSim.steps.length; renderSim(); startTimer(); });
+  if (simNext) simNext.addEventListener('click', function(){ if (!curSim) return; curIdx = (curIdx + 1) % curSim.steps.length; renderSim(); startTimer(); });
+  if (simReplay) simReplay.addEventListener('click', function(){ curIdx = 0; playing = true; renderSim(); startTimer(); });
 })();
 </script>
 
