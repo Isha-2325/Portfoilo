@@ -57,6 +57,7 @@ nav b i{font-style:normal;color:var(--accent)}
 nav ul{display:flex;gap:clamp(14px,2vw,28px);list-style:none;margin:0;padding:0;align-items:center}
 nav a{text-decoration:none;color:var(--muted);font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}
 nav a:hover{color:var(--fg)}
+nav a[aria-current="location"]{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
 .theme-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg-2);color:var(--fg);display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .3s var(--ease),border-color .2s}
 .theme-btn:hover{border-color:var(--accent);transform:rotate(18deg)}
 .theme-btn svg{width:18px;height:18px;grid-area:1/1;transition:transform .4s var(--ease),opacity .25s}
@@ -708,10 +709,23 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
     });
   }
   var pageProgress = document.getElementById('pageProgress'), progressFrame = false;
+  var sectionLinks = Array.prototype.slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  var trackedSections = sectionLinks.map(function(link){return document.getElementById(link.getAttribute('href').slice(1))}).filter(Boolean);
   function updatePageProgress(){
     progressFrame = false;
     var max = root.scrollHeight - window.innerHeight;
     if (pageProgress) pageProgress.style.setProperty('--progress',max > 0 ? Math.min(1,window.scrollY/max) : 0);
+    var nav = document.querySelector('nav');
+    var threshold = (nav ? nav.getBoundingClientRect().bottom : 0) + 1;
+    var current = null;
+    trackedSections.forEach(function(section){
+      var bounds = section.getBoundingClientRect();
+      if (bounds.top <= threshold && bounds.bottom > threshold) current = section.id;
+    });
+    sectionLinks.forEach(function(link){
+      if (link.getAttribute('href') === '#' + current) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
   }
   window.addEventListener('scroll',function(){
     if (progressFrame) return;
