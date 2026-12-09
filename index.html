@@ -21,9 +21,6 @@
   --on-accent:#fff;
   --cool:#3a3a42;
   --hero-bg:linear-gradient(145deg,#f1d6d6 0%,#f6f5f4 72%);
-  --three-a:#c8102e;
-  --three-b:#6554c0;
-  --three-star:#656274;
   --bad:#d9480f;
   --warn:#b7791f;
   --ok:#2563c9;
@@ -33,7 +30,7 @@
   --ease:cubic-bezier(.2,.7,.2,1);
   color-scheme:light;
 }
-:root[data-theme="dark"]{--bg:#0a0a0c;--bg-2:#131316;--bg-3:#1b1b20;--line:#2e2e35;--fg:#f4f4f6;--muted:#a3a3ad;--accent:#ff4a4a;--on-accent:#0a0a0c;--cool:#d2d2da;--hero-bg:linear-gradient(145deg,#2d0c10 0%,#0a0a0c 72%);--three-a:#ff6b7a;--three-b:#c4b5fd;--three-star:#d0c9df;--bad:#ff8a3d;--warn:#ffc861;--ok:#7cc4ff;color-scheme:dark}
+:root[data-theme="dark"]{--bg:#0a0a0c;--bg-2:#131316;--bg-3:#1b1b20;--line:#2e2e35;--fg:#f4f4f6;--muted:#a3a3ad;--accent:#ff4a4a;--on-accent:#0a0a0c;--cool:#d2d2da;--hero-bg:linear-gradient(145deg,#2d0c10 0%,#0a0a0c 72%);--bad:#ff8a3d;--warn:#ffc861;--ok:#7cc4ff;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px))}
 img{max-width:100%}
@@ -67,7 +64,7 @@ nav a[aria-current="location"]{color:var(--accent);text-decoration:underline;tex
 
 /* hero */
 .hero{position:relative;margin:0 calc(-1*var(--gut));padding:0 var(--gut);overflow:hidden;min-height:clamp(720px,100svh,960px);display:flex;align-items:stretch;background:var(--hero-bg)}
-#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-block:0}
 .hero .hero-name{position:absolute;z-index:3;top:clamp(36px,6vh,68px);left:var(--gut);right:16px;font-size:clamp(5.4rem,16.4vw,14.5rem);font-weight:800;line-height:.78;text-transform:uppercase;letter-spacing:0;white-space:nowrap;max-width:none;pointer-events:none}
 .hero-name span,.hero-name em{display:inline-block;animation:heroWordRise 1s var(--ease) both}
@@ -107,7 +104,7 @@ nav a[aria-current="location"]{color:var(--accent);text-decoration:underline;tex
   .hero-statement{font-size:2rem;max-width:13ch}
   .hero p.lead{font-size:1rem}
   .chips{display:none}
-  #scene{opacity:.35}
+  #scene{opacity:.5}
 }
 @keyframes assistantFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(-1deg)}}
 .site-guide{position:relative;z-index:25;display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none;margin-left:12px}
@@ -663,7 +660,6 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
   var root = document.documentElement;
@@ -682,7 +678,6 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
     var dark = activeTheme() === 'dark';
     themeBtn.setAttribute('data-mode',dark ? 'dark' : 'light');
     themeBtn.setAttribute('aria-label',dark ? 'Switch to light theme' : 'Switch to dark theme');
-    if (window.__applyThreeTheme) window.__applyThreeTheme();
   }
   if (themeBtn) themeBtn.addEventListener('click',function(){
     var next = activeTheme() === 'dark' ? 'light' : 'dark';
@@ -717,11 +712,13 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
     if (pageProgress) pageProgress.style.setProperty('--progress',max > 0 ? Math.min(1,window.scrollY/max) : 0);
     var nav = document.querySelector('nav');
     var threshold = (nav ? nav.getBoundingClientRect().bottom : 0) + 1;
-    var current = null;
+    var current = window.scrollY < (trackedSections[0] ? trackedSections[0].offsetTop : Infinity) ? 'hero' : null;
     trackedSections.forEach(function(section){
       var bounds = section.getBoundingClientRect();
-      if (bounds.top <= threshold && bounds.bottom > threshold) current = section.id;
+      if (bounds.top <= threshold) current = section.id;
     });
+    if (!current) current = 'hero';
+    if (window.__setCodeSceneSection) window.__setCodeSceneSection(current || 'contact');
     sectionLinks.forEach(function(link){
       if (link.getAttribute('href') === '#' + current) link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
@@ -785,125 +782,102 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureAboutScroll);
   }
 
-  /* ---------- 3D hero scene ---------- */
+  /* ---------- section-aware code backdrop ---------- */
   var canvas = document.getElementById('scene');
-  if (window.THREE && canvas) {
-    var renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
-    var scene = new THREE.Scene();
-    var camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
-    camera.position.z = 7;
-
-    var group = new THREE.Group();
-    scene.add(group);
-
-    var coreMaterial = new THREE.MeshBasicMaterial({color:0xc8102e, wireframe:true, transparent:true, opacity:.94});
-    var core = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(1.5, 1),
-      coreMaterial
-    );
-    group.add(core);
-    var innerMaterial = new THREE.MeshBasicMaterial({color:0x6554c0, wireframe:true, transparent:true, opacity:.58});
-    var inner = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(0.9, 0),
-      innerMaterial
-    );
-    group.add(inner);
-
-    var rings = [];
-    [2.3, 2.9, 3.5].forEach(function(r, i){
-      var ring = new THREE.Mesh(
-        new THREE.TorusGeometry(r, 0.012, 8, 160),
-        new THREE.MeshBasicMaterial({color: i===1 ? 0xc8102e : 0x6554c0, transparent:true, opacity:.76})
-      );
-      ring.rotation.x = Math.PI/2 + i*0.5;
-      ring.rotation.y = i*0.7;
-      group.add(ring); rings.push(ring);
-      var dotMaterial = new THREE.MeshBasicMaterial({color:0xc8102e});
-      var dot = new THREE.Mesh(new THREE.SphereGeometry(0.07,12,12), dotMaterial);
-      dot.userData = {r:r, speed:0.5+i*0.25, phase:i*2};
-      ring.add(dot); ring.userData.dot = dot;
-    });
-
-    var N = 700, pos = new Float32Array(N*3);
-    for (var i=0;i<N;i++){
-      var rad = 5 + Math.random()*9, th = Math.random()*Math.PI*2, ph = Math.acos(2*Math.random()-1);
-      pos[i*3] = rad*Math.sin(ph)*Math.cos(th);
-      pos[i*3+1] = rad*Math.sin(ph)*Math.sin(th);
-      pos[i*3+2] = rad*Math.cos(ph) - 4;
-    }
-    var pgeo = new THREE.BufferGeometry();
-    pgeo.setAttribute('position', new THREE.BufferAttribute(pos,3));
-    var starMaterial = new THREE.PointsMaterial({color:0x656274, size:0.04, transparent:true, opacity:.72});
-    var stars = new THREE.Points(pgeo, starMaterial);
-    scene.add(stars);
-
-    function applySceneTheme(){
-      var styles = getComputedStyle(root);
-      var first = new THREE.Color(styles.getPropertyValue('--three-a').trim());
-      var second = new THREE.Color(styles.getPropertyValue('--three-b').trim());
-      var star = new THREE.Color(styles.getPropertyValue('--three-star').trim());
-      coreMaterial.color.copy(first);
-      innerMaterial.color.copy(second);
-      rings.forEach(function(ring,i){
-        ring.material.color.copy(i===1 ? first : second);
-        ring.material.opacity = root.getAttribute('data-theme') === 'dark' ? .64 : .84;
-        ring.userData.dot.material.color.copy(i===1 ? first : second);
-      });
-      starMaterial.color.copy(star);
-      starMaterial.opacity = root.getAttribute('data-theme') === 'dark' ? .62 : .8;
-    }
-    window.__applyThreeTheme = applySceneTheme;
-    applySceneTheme();
-
-    var mx=0,my=0,tx=0,ty=0, visible=true, wide=true;
-    window.addEventListener('pointermove', function(e){
-      tx = (e.clientX/window.innerWidth - .5)*2;
-      ty = (e.clientY/window.innerHeight - .5)*2;
-    }, {passive:true});
-
-    function resize(){
-      var w = canvas.clientWidth, h = canvas.clientHeight;
-      if(!w||!h) return;
-      renderer.setSize(w,h,false);
-      camera.aspect = w/h; camera.updateProjectionMatrix();
-      wide = w > 760;
-      var subject = document.querySelector('.hero-character');
-      if (!subject) return;
-      var cr = subject.getBoundingClientRect(), kr = canvas.getBoundingClientRect();
-      var halfH = Math.tan(camera.fov*Math.PI/360)*camera.position.z, halfW = halfH*camera.aspect;
-      group.position.x = (((cr.left+cr.width/2-kr.left)/kr.width)*2-1)*halfW;
-      group.position.y = -(((cr.top+cr.height/2-kr.top)/kr.height)*2-1)*halfH;
-      var s = wide ? 1 : 0.55; group.scale.set(s,s,s);
-    }
-    window.addEventListener('resize', resize); window.addEventListener('load', resize); resize();
-
-    new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }).observe(canvas);
-
-    var clock = new THREE.Clock();
-    function frame(){
-      requestAnimationFrame(frame);
-      if(!visible) return;
-      var t = clock.getElapsedTime();
-      mx += (tx-mx)*0.05; my += (ty-my)*0.05;
-      if(!reduce){
-        core.rotation.y = t*0.25; core.rotation.x = t*0.12;
-        inner.rotation.y = -t*0.4; inner.rotation.z = t*0.2;
-        rings.forEach(function(rg,i){
-          rg.rotation.z = t*(0.1+i*0.06);
-          var d = rg.userData.dot, a = t*d.userData.speed + d.userData.phase;
-          d.position.set(Math.cos(a)*d.userData.r, Math.sin(a)*d.userData.r, 0);
-        });
-        stars.rotation.y = t*0.02;
+  if (canvas) {
+    var ctx = canvas.getContext('2d');
+    var feeds = {
+      hero:['boot.sequence = "ready"','auth.status = "protected"','api.health = 200','tls.channel = "secure"','system.monitor()','profile.location = "Pune, IN"'],
+      about:['focus = "secure software"','experience.cybersecurity = 3','learning.track = "CEH"','team.role = "lead"','principle = "build with care"'],
+      projects:['cloudpilot.readiness = 92','secureShield.encrypt(payload)','vibecampus.records.sync()','recommendations.rank(similarity)','edutrack.attendance.verify()','warmthchain.audit.append()','verisound.signal.inspect()'],
+      playground:['cipher.mode = "interactive"','password.entropy.estimate()','data.stays.local = true','demo.state = "ready"'],
+      skills:['python.runtime = "ready"','api.framework = "FastAPI"','ml.pipeline = "scikit-learn"','network.protocols.review()','cloud.deploy.plan()'],
+      experience:['security.training = "active"','iam.review.complete()','soc.monitoring.practice()','certification.progress = "ongoing"'],
+      contact:['contact.channel = "open"','availability = "entry-level roles"','response.status = "ready"','message.send()']
+    };
+    var feedKey = 'hero', feed = feeds.hero, width = 0, height = 0, pixelRatio = 1, codeStreams = [], sceneVisible = true, lastTime = 0, frameId = 0;
+    var accentColor = '', mutedColor = '';
+    function resizeCodeScene(){
+      var rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width; height = rect.height;
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
+      var count = width < 600 ? 3 : 5;
+      codeStreams = [];
+      for (var i=0;i<count;i++){
+        var x = width * (width < 600 ? .46 + i*.15 : .43 + i*.115);
+        codeStreams.push({x:x,y:Math.random()*height,speed:14+i*5,offset:i*3,phase:Math.random()*Math.PI*2});
       }
-      group.rotation.y = mx*0.5; group.rotation.x = my*0.35;
-      var sc = window.scrollY||0;
-      camera.position.y = -sc*0.004;
-      renderer.render(scene, camera);
+      var styles = getComputedStyle(root);
+      accentColor = styles.getPropertyValue('--accent').trim();
+      mutedColor = styles.getPropertyValue('--muted').trim();
+      drawCodeScene();
     }
-    frame();
-  } else if (canvas) {
-    canvas.style.background = 'radial-gradient(circle at 70% 50%, rgba(255,143,102,.25), transparent 55%)';
+    function setCodeFeed(section){
+      var next = feeds[section] ? section : 'contact';
+      if (next === feedKey) return;
+      feedKey = next;
+      feed = feeds[next];
+      codeStreams.forEach(function(stream,index){stream.offset = (stream.offset + index + 1) % feed.length});
+    }
+    function scheduleCodeFrame(){
+      if (!frameId && sceneVisible && !document.hidden && !reduce) frameId = requestAnimationFrame(drawCodeScene);
+    }
+    function drawCodeScene(time){
+      frameId = 0;
+      if (!ctx || !width || !height) return;
+      var now = typeof time === 'number' ? time : 0;
+      var elapsed = lastTime ? Math.min((now-lastTime)/1000,.05) : 0;
+      lastTime = now;
+      ctx.clearRect(0,0,width,height);
+      ctx.save();
+      ctx.font = '12px "IBM Plex Mono", monospace';
+      ctx.textBaseline = 'middle';
+      var rowHeight = 28;
+      codeStreams.forEach(function(stream,col){
+        stream.y += reduce ? 0 : stream.speed * elapsed;
+        if (stream.y > height + rowHeight) stream.y = -rowHeight;
+        var x = stream.x;
+        var usableWidth = Math.max(70,width-x-12);
+        var rows = Math.ceil(height/rowHeight)+1;
+        for (var row=0;row<rows;row++){
+          var y = stream.y + row*rowHeight;
+          if (y < -rowHeight || y > height+rowHeight) continue;
+          var item = feed[(row+stream.offset+col)%feed.length];
+          var text = item.length > 32 ? item.slice(0,29)+'…' : item;
+          var opacity = .13 + .22*(.5+.5*Math.sin(row*.8+stream.phase+now*.00035));
+          if (row === 2 || row === 7) opacity += .12;
+          ctx.fillStyle = row === 2 ? accentColor : mutedColor;
+          ctx.globalAlpha = Math.min(opacity,.46);
+          ctx.fillText(text,x,y,usableWidth);
+        }
+        ctx.globalAlpha = .12;
+        ctx.fillStyle = accentColor;
+        ctx.fillRect(x-8,0,1,height);
+      });
+      ctx.globalAlpha = .62;
+      ctx.fillStyle = accentColor;
+      ctx.font = '10px "IBM Plex Mono", monospace';
+      ctx.fillText('/// '+feedKey.toUpperCase()+' · LIVE',Math.max(12,width*.48),24,width*.48);
+      ctx.restore();
+      scheduleCodeFrame();
+    }
+    window.__setCodeSceneSection = setCodeFeed;
+    window.addEventListener('resize',resizeCodeScene,{passive:true});
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(entries){
+        sceneVisible = entries[0].isIntersecting;
+        if (sceneVisible) { lastTime = 0; scheduleCodeFrame(); }
+      }).observe(canvas);
+    }
+    document.addEventListener('visibilitychange',function(){
+      if (!document.hidden && sceneVisible && !reduce) { lastTime = 0; scheduleCodeFrame(); }
+    });
+    resizeCodeScene();
+    if (!reduce) scheduleCodeFrame();
   }
 
   /* ---------- tilt cards ---------- */
